@@ -1,0 +1,8 @@
+:root{--bg:#f2efe8;--fg:#141413;--mut:#6f6a61;--ac:#2b44ff;--ac2:#7b8cff;--line:rgba(20,20,19,.1);--ease:cubic-bezier(.16,1,.3,1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-padding-top:90px;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis-stopped,.nos{overflow:hidden}
+body{color:var(--fg);font:400 17px/1.5 "Bricolage Grotesque",-apple-system,"SF Pro Text",system-ui,sans-serif;letter-spacing:-.04em;font-optical-sizing:auto;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}button,a{touch-action:manipulation}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:12px}
+.logo{display:block;font-size:17px;font-weight:600;line-height:1;color:var(--fg)}
