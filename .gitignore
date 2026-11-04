@@ -1,0 +1,13 @@
+# This folder also holds private working files (resume, source artwork, zips, PDFs).
+# Only the site is tracked; add new top-level paths here explicitly.
+/*
+!/.gitignore
+!/README.md
+!/index.html
+!/css/
+!/js/
+!/assets/
+!/scripts/
+!/vercel.json
+!/netlify.toml
+node_modules/
