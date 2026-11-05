@@ -6,3 +6,9 @@ body{color:var(--fg);font:400 17px/1.5 "Bricolage Grotesque",-apple-system,"SF P
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}button,a{touch-action:manipulation}
 :focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:12px}
 .logo{display:block;font-size:17px;font-weight:600;line-height:1;color:var(--fg)}
+.pa{position:absolute;inset:0;opacity:0;transition:opacity 1.3s;pointer-events:none}.pa.on{opacity:.5}
+.glass,.soft{position:relative}
+.glass{-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.3));border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 1px #fff,inset 0 -1px 2px rgba(255,255,255,.5),inset 0 0 20px rgba(255,255,255,.3),0 12px 40px rgba(30,30,70,.12)}
+.soft{background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 1px #fff,0 8px 30px rgba(30,30,70,.06)}
+.glass::after,.soft::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(180px circle at var(--mx,50%) var(--my,-80%),rgba(255,255,255,.85),transparent 70%)}
+.glass>*,.soft>*{position:relative;z-index:1}
