@@ -42,3 +42,13 @@ body:not(.go) .hero *{animation-play-state:paused}
 .cg{position:absolute;z-index:2;right:16px;bottom:16px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.88);color:var(--fg);box-shadow:0 6px 20px rgba(0,0,0,.12);transition:transform .8s var(--ease),background .4s,color .4s}
 .cg svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .8s var(--ease)}
 .card:hover .cg{background:var(--fg);color:#fff;transform:scale(1.06)}.card:hover .cg svg{transform:rotate(45deg)}
+.steps{padding-top:120px}.steps ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,22px);margin-top:56px}
+.steps li{border-radius:30px;padding:28px;min-height:290px;display:flex;flex-direction:column;justify-content:space-between;transition:transform 1s var(--ease)}.steps li:hover{transform:translateY(-8px)}
+.steps small{font-size:14px;color:var(--mut)}.steps h3{font-size:clamp(25px,2.5vw,34px);line-height:1.05;font-weight:500;margin-bottom:12px}.steps p{color:var(--mut)}.steps p b{display:block;color:var(--fg);font-weight:500;margin-bottom:4px}
+.faq{padding-top:150px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,6vw,110px);align-items:start}
+.cta{position:sticky;top:120px;display:flex;flex-direction:column;align-items:flex-start;gap:24px}.cta p{color:var(--mut);max-width:40ch;font-size:18px;line-height:1.4}.cta .btn{padding:15px 28px;font-size:16px}
+.q{border-radius:22px;margin-bottom:10px}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;padding:21px 24px;font-size:17px;font-weight:500;}
+.q i{position:relative;flex:none;width:14px;height:14px;transition:transform .8s var(--ease)}.q i::before,.q i::after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;border-radius:2px;background:var(--mut)}.q i::after{transform:rotate(90deg)}.q.on i{transform:rotate(135deg)}
+.a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .9s var(--ease)}.q.on .a{grid-template-rows:1fr}.a div{overflow:hidden}
+.a p{margin:0 24px;padding:16px 0 22px;border-top:1px solid var(--line);color:var(--mut);font-size:16px;opacity:0;transform:translateY(-6px);transition:.8s var(--ease)}.q.on .a p{opacity:1;transform:none;transition-delay:.1s}.a a{text-decoration:underline;color:var(--fg)}
