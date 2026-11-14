@@ -27,3 +27,11 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 const AR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>';
 $("#stack").innerHTML=FEAT.map(p=>`<a class="card" href="#${p.id}" data-cursor="View project"><div class="in"><img src="${coarse?TH[p.id]:SL[p.id][0]}" alt="${p.n}" decoding="async"><span class="glass tag"><b>${p.n}</b><em>${p.t}</em></span><i class="cg">${AR}</i></div></a>`).join("");
 $("#ag").innerHTML=P.map((p,i)=>`<a class="ac" href="#${p.id}" data-cursor="View" data-c="${p.cat}" style="--d:${(i%3)*.08}s"><div class="am"><img src="${TH[p.id]}" alt="${p.n}" decoding="async" loading="lazy"></div><b>${p.n}</b><span>${p.t}</span></a>`).join("");
+const cats=[...new Set(P.map(p=>p.cat))],SH={"AI & agents":"AI","Open source & research":"Open source"};
+$("#chips").innerHTML=`<div class="seg glass" id="seg" role="tablist"><i class="sth"></i>${[["","All"],...cats.map(c=>[c,SH[c]||c])].map((c,i)=>`<button role="tab" class="${i?"":"on"}" data-f="${c[0]}" data-cursor="Filter">${c[1]}</button>`).join("")}</div>`;
+const place=()=>{const b=$("#seg .on"),s=$("#seg .sth");if(b){s.style.width=b.offsetWidth+"px";s.style.top=b.offsetTop+"px";s.style.bottom="auto";s.style.height=b.offsetHeight+"px";s.style.transform=`translateX(${b.offsetLeft}px)`}};
+const stag=()=>$$(".ac").filter(a=>!a.hidden).forEach((a,i)=>a.classList.toggle("st",i%3===1));
+$$("#seg button").forEach(b=>b.onclick=()=>{$$("#seg button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});place();const f=b.dataset.f,all=$$(".ac"),first=new Map(all.filter(a=>!a.hidden).map(a=>[a,a.getBoundingClientRect()]));
+all.forEach(a=>a.hidden=!(!f||a.dataset.c===f));stag();
+all.filter(a=>!a.hidden).forEach(a=>{const r=a.getBoundingClientRect(),o=first.get(a);if(o)a.animate([{transform:`translate(${o.left-r.left}px,${o.top-r.top}px)`},{transform:"none"}],{duration:750,easing:E});else a.animate([{opacity:0,transform:"translateY(26px) scale(.95)"},{opacity:1,transform:"none"}],{duration:750,easing:E})})});
+stag();addEventListener("resize",place);document.fonts&&document.fonts.ready.then(place);setTimeout(place,400);
