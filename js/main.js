@@ -35,3 +35,11 @@ $$("#seg button").forEach(b=>b.onclick=()=>{$$("#seg button").forEach(x=>{x.clas
 all.forEach(a=>a.hidden=!(!f||a.dataset.c===f));stag();
 all.filter(a=>!a.hidden).forEach(a=>{const r=a.getBoundingClientRect(),o=first.get(a);if(o)a.animate([{transform:`translate(${o.left-r.left}px,${o.top-r.top}px)`},{transform:"none"}],{duration:750,easing:E});else a.animate([{opacity:0,transform:"translateY(26px) scale(.95)"},{opacity:1,transform:"none"}],{duration:750,easing:E})})});
 stag();addEventListener("resize",place);document.fonts&&document.fonts.ready.then(place);setTimeout(place,400);
+const LG=["vedaai","pysal","worldquant","gemnar","dualite","sugarlabs"];
+const EX=[["Apr – Jul 2026","Veda AI","AI Product Engineer Intern","Shipped production features across frontend, backend and LLM workflows: APIs, schemas, embeddings and automation."],
+["May – Aug 2026","PySAL · GSoC ’26","Machine Learning Engineer","Built the GWPCA module for spatially-aware dimensionality reduction, with kernel weighting and bandwidth selection."],
+["Feb – Jun 2026","WorldQuant BRAIN","Research Consultant","Designed and evaluated quantitative alpha signals, testing 100+ factor combinations for out-of-sample stability."],
+["Feb – May 2026","Gemnar","Co-founder & Founding Engineer","A UGC AI ad generation platform. Multi-model pipelines cut ad production time by 80%, with a node-based visual editor."],
+["Jul – Oct 2025","Dualite (100x VC)","Full Stack Developer Intern","Shipped 100+ sites including the Product Hunt launch and Build Wars, and automated marketing with n8n and Vapi."],
+["2025 – now","Sugar Labs","GSoC ’25 → Maintainer","Built a computer-vision system that helps visually impaired kids learn music with Lego blocks, then v2 of sugarlabs.org."]];
+$("#st").innerHTML=EX.map((s,i)=>`<li class="soft rv" style="--d:${(i%3)*.12}s"><div class="lg"><small>0${i+1} · ${s[0]}</small><img src="assets/logos/${LG[i]}.png" alt="" loading="lazy"></div><div><h3>${s[1]}</h3><p><b>${s[2]}</b>${s[3]}</p></div></li>`).join("");
