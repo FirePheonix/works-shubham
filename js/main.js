@@ -52,3 +52,13 @@ const F=[["What do you actually do?","I’m an AI product engineer, ML engineer 
 $("#qs").innerHTML=F.map((f,i)=>`<div class="q soft rv${i?"":" on"}" style="--d:${i*.06}s"><button aria-expanded="${!i}" data-cursor="Toggle">${f[0]}<i></i></button><div class="a"><div><p>${f[1]}</p></div></div></div>`).join("");
 $$(".q button").forEach(b=>b.onclick=()=>{const q=b.parentNode,o=!q.classList.contains("on");$$(".q").forEach(x=>{x.classList.remove("on");x.firstChild.setAttribute("aria-expanded","false")});if(o){q.classList.add("on");b.setAttribute("aria-expanded","true")}});
 $$(".rv,.card").forEach(e=>io.observe(e));
+let lenis;const LN=[];if(!calm&&!coarse&&window.Lenis){lenis=new Lenis({lerp:.075});(function r(t){lenis.raf(t);for(const l of LN)l.raf(t);requestAnimationFrame(r)})(0)}
+const pOf=c=>P.find(p=>"#"+p.id===c.getAttribute("href")),cards=$$(".card"),hero=$("#top"),touch=matchMedia("(hover:none)").matches;let cur=-1,src=null,act=-2,tk=0;
+function setAmb(p){const i=p?P.indexOf(p):-1;$$("#amb .pa").forEach((e,j)=>e.classList.toggle("on",j===i))}
+function tick(){tk=0;const h=innerHeight,y=scrollY;if(coarse){const p=Math.min(1,y/h);hero.style.transform=`translate3d(0,${(-p*6).toFixed(2)}vh,0)`;hero.style.opacity=Math.max(0,1-p*1.1).toFixed(3);return}const rs=cards.map(c=>c.getBoundingClientRect());let a=-1;
+rs.forEach((r,i)=>{if(r.top<h*.55&&r.bottom>h*.3)a=i});
+const p=Math.min(1,y/h);hero.style.transform=`translate3d(0,${(-p*9).toFixed(2)}vh,0) scale(${(1-p*.07).toFixed(3)})`;hero.style.opacity=Math.max(0,1-p*1.15).toFixed(3);
+if(touch&&cur<0&&a!==act){act=a;setAmb(a>=0?pOf(cards[a]):null)}}
+addEventListener("scroll",()=>{tk||(tk=requestAnimationFrame(tick))},{passive:true});addEventListener("resize",tick);tick();
+cards.forEach(c=>{const im=c.querySelector("img");if(!touch){c.onmouseenter=()=>cur<0&&setAmb(pOf(c));c.onmouseleave=()=>{cur<0&&setAmb(null);im.style.setProperty("--tx","0px");im.style.setProperty("--ty","0px")}}
+c.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;im.style.setProperty("--tx",((x-.5)*-28).toFixed(1)+"px");im.style.setProperty("--ty",((y-.5)*-18).toFixed(1)+"px");c.firstChild.style.setProperty("--mx",x*100+"%");c.firstChild.style.setProperty("--my",y*100+"%")},{passive:true})});
