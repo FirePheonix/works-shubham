@@ -62,3 +62,19 @@ if(touch&&cur<0&&a!==act){act=a;setAmb(a>=0?pOf(cards[a]):null)}}
 addEventListener("scroll",()=>{tk||(tk=requestAnimationFrame(tick))},{passive:true});addEventListener("resize",tick);tick();
 cards.forEach(c=>{const im=c.querySelector("img");if(!touch){c.onmouseenter=()=>cur<0&&setAmb(pOf(c));c.onmouseleave=()=>{cur<0&&setAmb(null);im.style.setProperty("--tx","0px");im.style.setProperty("--ty","0px")}}
 c.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;im.style.setProperty("--tx",((x-.5)*-28).toFixed(1)+"px");im.style.setProperty("--ty",((y-.5)*-18).toFixed(1)+"px");c.firstChild.style.setProperty("--mx",x*100+"%");c.firstChild.style.setProperty("--my",y*100+"%")},{passive:true})});
+const wk=$("#wk"),ch=$("#ch");let wko=false,wsrc=null,lnCh=null,lnWk=null;
+const idx=h=>P.findIndex(p=>"#"+p.id===h);
+const rc=el=>{if(!el)return"inset(50% 50% 50% 50% round 40px)";const r=el.getBoundingClientRect();return`inset(${r.top}px ${innerWidth-r.right}px ${innerHeight-r.bottom}px ${r.left}px round 36px)`};
+const aIn=(el,s,d)=>coarse?el.animate([{opacity:0,transform:"translate3d(0,5vh,0)"},{opacity:1,transform:"none"}],{duration:d*.65,easing:E}):el.animate([{clipPath:rc(s)},{clipPath:"inset(0 0 0 0 round 0px)"}],{duration:d,easing:E});
+const aOut=(el,s,d)=>coarse?el.animate([{opacity:1,transform:"none"},{opacity:0,transform:"translate3d(0,5vh,0)"}],{duration:d*.55,easing:E}):el.animate([{clipPath:"inset(0 0 0 0 round 0px)"},{clipPath:rc(s)}],{duration:d,easing:E});
+const ext=(href,label,cls)=>`<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer" data-cursor="Open">${label} ↗</a>`;
+function build(i){const p=P[i],n=P[(i+1)%P.length];$("#cn").textContent=p.n;$("#cnx").href="#"+n.id;
+const lk=[p.live&&ext(p.live,"Visit live","btn"),p.gh&&ext(p.gh,"GitHub","gh soft"),p.blog&&ext(p.blog,"Read the write-up","gh soft")].filter(Boolean).join("");
+$("#cw").innerHTML=`${coarse?"":`<i class="pa chb on" style="background:${grad(p)}"></i>`}<h2 class="ct rv">${p.n}</h2><div class="cm"><p class="cd rv" style="--d:.1s">${p.d}</p><div class="rv" style="--d:.2s"><p class="k">${p.cat}</p><div class="sw">${p.s.map(t=>`<span class="soft">${t}</span>`).join("")}</div><div class="lk">${lk}</div></div></div><div class="sl">${SL[p.id].map((s,j)=>`<img class="rv" src="${s}" alt="${p.n} screenshot ${j+1}" decoding="async" data-cursor="Zoom">`).join("")}</div><a class="nxt rv" href="#${n.id}" data-cursor="Next"><span>Next project</span><b>${n.n}</b></a>`;
+$$("#cw .rv").forEach(e=>io.observe(e));
+$$(".sl img").forEach(m=>m.onclick=()=>{$("#lbi").src=m.src;$("#lb").classList.add("on")})}
+function show(i){const was=cur>=0;cur=i;build(i);setAmb(null);ch.scrollTop=0;lnCh&&lnCh.start();ch.setAttribute("aria-hidden","false");
+if(!was){ch.style.display="block";lenis&&lenis.stop();R.classList.add("nos");aIn(ch,src,1050)}
+ch.classList.remove("on");void ch.offsetWidth;ch.classList.add("on")}
+function hide(){if(cur<0)return;const dr=wko&&src&&src.closest&&src.closest("#wk"),tl=!dr&&src&&src.isConnected&&src.classList&&src.classList.contains("tile"),el=(dr||tl)?src:cards.find(c=>c.getAttribute("href")==="#"+P[cur].id);cur=-1;if(!wko){R.classList.remove("nos");lenis&&lenis.start();if(el&&!tl){const q=el.getBoundingClientRect();if(q.bottom<0||q.top>innerHeight){lenis?lenis.scrollTo(el,{immediate:true,offset:-84}):el.scrollIntoView({block:"center"})}}}
+tick();ch.setAttribute("aria-hidden","true");aOut(ch,el,850).onfinish=()=>{if(cur<0){ch.style.display="none";ch.classList.remove("on");lnCh&&lnCh.stop()}}}
