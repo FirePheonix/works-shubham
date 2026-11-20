@@ -78,3 +78,12 @@ if(!was){ch.style.display="block";lenis&&lenis.stop();R.classList.add("nos");aIn
 ch.classList.remove("on");void ch.offsetWidth;ch.classList.add("on")}
 function hide(){if(cur<0)return;const dr=wko&&src&&src.closest&&src.closest("#wk"),tl=!dr&&src&&src.isConnected&&src.classList&&src.classList.contains("tile"),el=(dr||tl)?src:cards.find(c=>c.getAttribute("href")==="#"+P[cur].id);cur=-1;if(!wko){R.classList.remove("nos");lenis&&lenis.start();if(el&&!tl){const q=el.getBoundingClientRect();if(q.bottom<0||q.top>innerHeight){lenis?lenis.scrollTo(el,{immediate:true,offset:-84}):el.scrollIntoView({block:"center"})}}}
 tick();ch.setAttribute("aria-hidden","true");aOut(ch,el,850).onfinish=()=>{if(cur<0){ch.style.display="none";ch.classList.remove("on");lnCh&&lnCh.stop()}}}
+const url=h=>{try{history.pushState({sh:1},"",h)}catch(e){}},lb=$("#lb"),shutLb=()=>lb.classList.remove("on");lb.onclick=shutLb;
+const back=h=>{try{if(history.state&&history.state.sh)history.back();else history.replaceState(null,"",h)}catch(e){}},closeUI=()=>{back(wko?"#works":location.pathname+location.search);hide()},closeWkUI=()=>{back(location.pathname+location.search);closeWk()};
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute("href"),i=idx(h);e.preventDefault();
+if(h==="#works"){url(h);openWk(a);return}
+if(i>=0){src=(a.classList.contains("card")||a.classList.contains("ac")||a.classList.contains("tile"))?a:null;url(h);show(i);return}
+let t=null;try{t=$(h)}catch(e){}if(t&&cur<0&&!wko)lenis?lenis.scrollTo(t,{offset:h==="#top"?0:-70}):t.scrollIntoView({behavior:"smooth"})});
+$("#cx").onclick=closeUI;$("#wkx").onclick=closeWkUI;
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(lb.classList.contains("on"))shutLb();else if(cur>=0)closeUI();else closeWkUI()}});
+addEventListener("hashchange",()=>{const h=location.hash,i=idx(h);if(i>=0){show(i);return}hide();h==="#works"?openWk():closeWk()});
