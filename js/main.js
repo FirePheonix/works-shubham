@@ -87,3 +87,15 @@ let t=null;try{t=$(h)}catch(e){}if(t&&cur<0&&!wko)lenis?lenis.scrollTo(t,{offset
 $("#cx").onclick=closeUI;$("#wkx").onclick=closeWkUI;
 addEventListener("keydown",e=>{if(e.key==="Escape"){if(lb.classList.contains("on"))shutLb();else if(cur>=0)closeUI();else closeWkUI()}});
 addEventListener("hashchange",()=>{const h=location.hash,i=idx(h);if(i>=0){show(i);return}hide();h==="#works"?openWk():closeWk()});
+function openWk(s){if(wko)return;wko=true;wsrc=s||null;wk.style.display="block";wk.setAttribute("aria-hidden","false");wk.scrollTop=0;lnWk&&lnWk.start();lenis&&lenis.stop();R.classList.add("nos");$("#wkn").textContent=`(${P.length})`;place();wk.classList.remove("on");void wk.offsetWidth;wk.classList.add("on");
+aIn(wk,wsrc,1000);
+const els=$$("#wkc .rv,#wkc .ac");els.forEach((e,i)=>{e.classList.remove("vis");e.style.setProperty("--d",(.35+i*.06)+"s")});requestAnimationFrame(()=>requestAnimationFrame(()=>{els.forEach(e=>e.classList.add("vis"));place()}))}
+function closeWk(){if(!wko)return;wko=false;if(cur<0){R.classList.remove("nos");lenis&&lenis.start()}wk.setAttribute("aria-hidden","true");lnWk&&lnWk.stop();aOut(wk,wsrc,850).onfinish=()=>{if(!wko){wk.style.display="none";wk.classList.remove("on")}}}
+if(!coarse)$("#wkc").insertAdjacentHTML("afterbegin",P.map(p=>`<i class="pa chb" style="background:${grad(p)}"></i>`).join(""));
+$$("#wkc .rv").forEach(e=>io.unobserve(e));
+$$("#ag .ac").forEach((a,i)=>{a.onmouseenter=()=>$$("#wkc .pa").forEach((e,j)=>e.classList.toggle("on",j===i));a.onmouseleave=()=>$$("#wkc .pa").forEach(e=>e.classList.remove("on"))});
+const mkLen=(w,c)=>{if(!lenis)return null;const l=new Lenis({wrapper:w,content:c,lerp:.09});l.stop();LN.push(l);return l};
+lnCh=mkLen(ch,$("#cw"));lnWk=mkLen(wk,$("#wkc"));
+const deep=idx(location.hash),dw=location.hash==="#works";if(deep>=0)show(deep);if(dw)openWk();
+const intro=$("#intro"),go=()=>document.body.classList.add("go");
+if(calm||deep>=0||dw){intro.remove();go()}else setTimeout(()=>{go();intro.animate(coarse?[{opacity:1},{opacity:0}]:[{clipPath:"inset(0 0 0 0 round 0)"},{clipPath:"inset(0 0 100% 0 round 0 0 70px 70px)"}],{duration:coarse?700:1100,easing:E,fill:"forwards"}).onfinish=()=>intro.remove()},1300);
