@@ -76,3 +76,9 @@ body:not(.go) .hero *{animation-play-state:paused}
 #ring.dn:not(.big){background:rgba(0,0,0,.12)}#ring.big.dn{width:74px;height:74px;margin:-37px}
 #ring.dk{border-color:rgba(255,255,255,.55);color:#fff}#ring.dk.big{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
 .rp{position:fixed;z-index:149;width:12px;height:12px;margin:-6px;border-radius:50%;border:1.5px solid #fff;mix-blend-mode:difference;pointer-events:none;animation:rp .8s var(--ease) forwards}@keyframes rp{to{transform:scale(8);opacity:0}}
+.strip{position:relative;width:100vw;overflow:hidden;touch-action:pan-y;user-select:none;animation:up 1.6s .8s var(--ease) both}
+.trk{display:flex;gap:12px;width:max-content;will-change:transform}
+.tile{flex:none;width:clamp(250px,31vw,540px);aspect-ratio:16/10;border-radius:10px;overflow:hidden;box-shadow:0 18px 44px -24px rgba(0,0,0,.45)}.tile img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;pointer-events:none}
+footer{margin-top:140px;background:#050505;color:#f5f5f7;border-radius:clamp(28px,4vw,52px) clamp(28px,4vw,52px) 0 0;padding:clamp(40px,6vw,80px) clamp(18px,4vw,64px) calc(env(safe-area-inset-bottom,0px) + 26px)}
+.fcols{display:flex;justify-content:flex-end;gap:clamp(36px,7vw,100px);margin-bottom:clamp(50px,8vw,110px)}.fcols p{color:#8e8e93;font-size:14px;margin-bottom:8px}.fcols a{display:block;font-size:19px;padding:3px 0;color:#f5f5f7;transition:opacity .3s}.fcols a:hover{opacity:.55}
+.fz{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);color:#d4d4d8;font-size:15px}.fmark{font-size:24px;font-weight:600;color:#f5f5f7}
