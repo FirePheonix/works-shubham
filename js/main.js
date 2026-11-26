@@ -119,3 +119,13 @@ mq($("#mq1"),1,.6);mq($("#mq2"),-1,.5);
 let mlt=performance.now();(function f(now){requestAnimationFrame(f);const dt=Math.min(40,now-mlt)/16.7;mlt=now;const sy=scrollY;msv+=((sy-mly)-msv)*.1;mly=sy;if(calm||coarse)return;MQ.forEach(o=>{if(!o.vis)return;const tg=o.sp*(o.hov?.25:1)+Math.min(Math.abs(msv)*.3,8);o.v+=(tg-o.v)*.06*dt;o.x=(((o.x+o.dir*o.v*dt)%o.half)+o.half)%o.half;o.el.style.transform=`translate3d(${-o.x}px,0,0)`})})(mlt);
 const wm=new Set(),warm=e=>{if(coarse)return;const a=e.target.closest&&e.target.closest(".card,.ac,.tile"),h=a&&a.getAttribute("href");if(!h)return;const id=h.slice(1);if(wm.has(id)||!SL[id])return;wm.add(id);SL[id].slice(0,4).forEach(s=>{const i=new Image();i.src=s;i.decode&&i.decode().catch(()=>{})})};
 document.addEventListener("pointerover",warm,{passive:true});document.addEventListener("touchstart",warm,{passive:true});
+/* hero strip: auto-scroll, drag with inertia */
+(function(){const strip=$("#strip"),trk=$("#trk"),h=STRIP.map(p=>`<a class="tile" href="#${p.id}" draggable="false"><img src="${TH[p.id]}" alt="${p.n}" draggable="false" decoding="async"></a>`).join("");trk.innerHTML=coarse?h+h:h+h+h;
+let x=0,v=1.6,base=1.6,down=false,lx=0,mv=0,half=1,vis=true,last=performance.now();let sv=0,ly=scrollY,pos=[],tw=1;const tiles=[...trk.children],meas=()=>{half=(trk.scrollWidth+12)/(coarse?2:3);pos=tiles.map(t=>t.offsetLeft);tw=tiles[0].offsetWidth};meas();document.fonts&&document.fonts.ready.then(meas);addEventListener("resize",meas);
+new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(strip);
+strip.addEventListener("pointerdown",e=>{down=true;lx=e.clientX;mv=0});
+addEventListener("pointermove",e=>{if(!down)return;const d=e.clientX-lx;lx=e.clientX;mv+=Math.abs(d);x-=d;v=-d*.9},{passive:true});
+addEventListener("pointerup",()=>down=false);addEventListener("pointercancel",()=>down=false);
+strip.addEventListener("click",e=>{if(mv>6){e.preventDefault();e.stopPropagation()}},true);
+strip.addEventListener("pointerenter",()=>base=.6);strip.addEventListener("pointerleave",()=>base=1.6);
+(function l(now){requestAnimationFrame(l);const dt=Math.min(40,now-last)/16.7;last=now;if(!vis||calm)return;if(!down)v+=(base-v)*.045*dt;const sy=scrollY;sv+=((sy-ly)-sv)*.12;ly=sy;x+=(v+Math.min(Math.abs(sv),10)*.5)*dt;x=((x%half)+half)%half;trk.style.transform=`translate3d(${-x}px,0,0)`;const cx=innerWidth/2;if(!coarse)for(let i=0;i<tiles.length;i++){const c=pos[i]+tw/2-x,d=c-cx;if(Math.abs(d)>cx+tw)continue;const k=Math.min(1,Math.abs(d)/cx);tiles[i].style.transform=`scale(${(1-.07*k*k).toFixed(3)})`}})(last)})();
