@@ -129,3 +129,12 @@ addEventListener("pointerup",()=>down=false);addEventListener("pointercancel",()
 strip.addEventListener("click",e=>{if(mv>6){e.preventDefault();e.stopPropagation()}},true);
 strip.addEventListener("pointerenter",()=>base=.6);strip.addEventListener("pointerleave",()=>base=1.6);
 (function l(now){requestAnimationFrame(l);const dt=Math.min(40,now-last)/16.7;last=now;if(!vis||calm)return;if(!down)v+=(base-v)*.045*dt;const sy=scrollY;sv+=((sy-ly)-sv)*.12;ly=sy;x+=(v+Math.min(Math.abs(sv),10)*.5)*dt;x=((x%half)+half)%half;trk.style.transform=`translate3d(${-x}px,0,0)`;const cx=innerWidth/2;if(!coarse)for(let i=0;i<tiles.length;i++){const c=pos[i]+tw/2-x,d=c-cx;if(Math.abs(d)>cx+tw)continue;const k=Math.min(1,Math.abs(d)/cx);tiles[i].style.transform=`scale(${(1-.07*k*k).toFixed(3)})`}})(last)})();
+/* cursor: inertia, velocity stretch, press ripple, dark-surface aware */
+if(fine){document.body.classList.add("fp");
+const ring=$("#ring"),dot=$("#dot");let x=-100,y=-100,rx=-100,ry=-100,big=false,ang=0;
+addEventListener("pointermove",e=>{x=e.clientX;y=e.clientY;dot.style.transform=`translate(${x}px,${y}px)`},{passive:true});
+addEventListener("pointerdown",()=>{ring.classList.add("dn");const d=document.createElement("i");d.className="rp";d.style.cssText=`left:${x}px;top:${y}px`;document.body.append(d);setTimeout(()=>d.remove(),850)});
+addEventListener("pointerup",()=>ring.classList.remove("dn"));
+document.addEventListener("pointerover",e=>{const q=e.target.closest?e.target:null,t=q&&q.closest("[data-cursor]");big=!!t;ring.classList.toggle("big",big);ring.textContent=t?t.dataset.cursor:"";ring.classList.toggle("dk",!!(q&&q.closest("[data-dark]")))});
+(function l(){const px=rx,py=ry;rx+=(x-rx)*.16;ry+=(y-ry)*.16;const vx=rx-px,vy=ry-py,sp=Math.hypot(vx,vy);if(sp>.4)ang=Math.atan2(vy,vx)*180/Math.PI;const s=big?1:1+Math.min(sp*.04,.6);
+ring.style.transform=`translate(${rx}px,${ry}px)`+(big?"":` rotate(${ang}deg) scale(${s},${1/Math.sqrt(s)})`);requestAnimationFrame(l)})()}
