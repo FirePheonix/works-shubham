@@ -29,8 +29,8 @@ scripts/          tooling to re-capture project screenshots
 
 Everything lives at the top of `js/main.js`:
 
-- `P`: projects. `b` is the number of brand/design images (`assets/<id>-b1.webp`, …) and `sh` the number of site screenshots (`assets/<id>-1.webp`, …). The first image is the cover.
-- `FEAT` / `STRIP`: which projects appear in "Things I've built" and the hero strip.
+- `P`: projects. `b` is the number of brand/design images (`assets/<id>-b1.webp`, …) and `sh` the number of site screenshots (`assets/<id>-1.webp`, …). The cover is the first image, or the collage `assets/<id>-cv.webp` when `cv:1` is set.
+- `FEAT` / `STRIP`: which projects appear in "Things I've built" and the hero strip, in that order. The first featured project spans the full width.
 - `EX`: experience cards. `LG` maps each one to a logo in `assets/logos/`.
 - `F`: FAQ.
 
@@ -44,6 +44,13 @@ node shots.mjs cronex     # one project
 ```
 
 This uses your local Chrome (or Edge) through `puppeteer-core` and writes WebP files plus `-th` thumbnails into `assets/`.
+
+Cover collages are built from those images. Pick which images go in each one in `PICKS` at the top of `scripts/collage.mjs` (six images make a big tile plus five, four make a 2×2 grid), then run:
+
+```bash
+node collage.mjs          # every collage
+node collage.mjs tinyaws  # one project
+```
 
 ## Credits
 

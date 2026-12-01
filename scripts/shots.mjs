@@ -15,6 +15,7 @@ const CHROME = [
 ].find(existsSync);
 
 const LIVE = {
+  tinyaws: "https://tiny-aws.vercel.app/",
   cognitive: "https://www.getcognitive.in",
   clawvio: "https://www.clawvio.site/",
   cronex: "https://cronex-cyan.vercel.app/",
@@ -65,7 +66,7 @@ try {
     }
     await new Promise((r) => setTimeout(r, 3500));
     const total = await page.evaluate(() => document.documentElement.scrollHeight);
-    const stops = [0, H, H * 2].filter((y, i) => i === 0 || y + H * 0.6 < total);
+    const stops = [0, H, H * 2, H * 3].filter((y, i) => i === 0 || y + H * 0.6 < total);
     for (let i = 0; i < stops.length; i++) {
       await page.evaluate((y) => window.scrollTo(0, y), stops[i]);
       await new Promise((r) => setTimeout(r, 1500));
