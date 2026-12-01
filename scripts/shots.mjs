@@ -17,7 +17,7 @@ const CHROME = [
 const LIVE = {
   cognitive: "https://www.getcognitive.in",
   clawvio: "https://www.clawvio.site/",
-  cronex: "https://cronex.xyz",
+  cronex: "https://cronex-cyan.vercel.app/",
   doom: "https://doom-gh-issues.shubhamz.dev/",
   sugarlabs: "https://www.sugarlabs.org/",
   spatial: "https://spacial-neuro-evolution.onrender.com/",
